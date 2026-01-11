@@ -1,0 +1,418 @@
+/* --- 1. RESET & LAYOUT UTAMA --- */
+.main-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Background abu muda */
+    min-height: 100vh;
+    width: 100%;
+  }
+  
+  /* Header Biru */
+  .top-header {
+    background-color: #0d6efd;
+    color: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .top-header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  
+  /* Container Konten Putih */
+  .content-wrapper {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    border: 1px solid #dee2e6;
+  }
+  
+  /* --- 2. TOOLBAR (SEARCH & ADD BUTTON) --- */
+  .toolbar-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .search-container {
+    position: relative;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    background-color: #fff;
+    flex: 1; /* Agar search bar memanjang sisa ruang */
+  }
+  
+  .search-icon {
+    color: #6c757d;
+    margin-right: 10px;
+    font-size: 1.2rem;
+  }
+  
+  .search-input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 8px 0;
+    font-size: 1rem;
+    color: #495057;
+  }
+  
+  /* Tombol Tambah Barang */
+  .add-btn {
+    background-color: #198754; /* Hijau */
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+    height: 42px; /* Samakan tinggi dengan input search */
+  }
+  
+  .add-btn:hover {
+    background-color: #157347;
+  }
+  
+  .add-btn:disabled {
+    background-color: #a8d5ba;
+    cursor: not-allowed;
+  }
+  
+  /* --- 3. TABEL UTAMA --- */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #dee2e6;
+  }
+  
+  .custom-table th, 
+  .custom-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+  }
+  
+  .custom-table th {
+    background-color: #fff;
+    font-weight: 700;
+    color: #212529;
+    border-bottom: 2px solid #dee2e6;
+  }
+  
+  .custom-table tr:nth-child(even) {
+    background-color: #f8f9fa; /* Zebra striping */
+  }
+  
+  .custom-table tr:hover {
+    background-color: #f1f3f5;
+  }
+  
+  .item-name {
+    font-weight: 500;
+    color: #333;
+  }
+  
+  /* --- 4. TOMBOL AKSI (MATA & SAMPAH) --- */
+  .btn-icon-view {
+    background: none;
+    border: none;
+    color: #0d6efd; /* Biru */
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .btn-icon-view:hover {
+    background-color: #e7f1ff;
+    transform: scale(1.1);
+  }
+  
+  /* Tombol Hapus Mini (Di dalam tabel riwayat) */
+  .btn-trash-mini {
+    background: none;
+    border: 1px solid transparent;
+    color: #dc3545; /* Merah */
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  
+  .btn-trash-mini:hover {
+    background-color: #fde8e8;
+    border-color: #f8d7da;
+  }
+  
+  /* --- 5. MODAL / POP UP --- */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+    padding: 10px; /* Jarak aman di mobile */
+  }
+  
+  .modal-content {
+    background: white;
+    width: 90%;
+    max-width: 600px; /* Default width */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* Agar tidak melebihi tinggi layar */
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  /* Modal Ukuran Besar (XL) untuk Tabel Riwayat Lengkap */
+  .modal-content.modal-xl {
+    width: 95%;
+    max-width: 1100px;
+  }
+  
+  /* Modal Ukuran Sedang (LG) */
+  .modal-content.modal-lg {
+    max-width: 800px;
+  }
+  
+  .modal-header {
+    background-color: #f8f9fa;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #333;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+  }
+  
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto; /* Scroll jika konten panjang */
+  }
+  
+  .modal-footer {
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    text-align: right;
+    border-top: 1px solid #dee2e6;
+  }
+  
+  .btn-close {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .btn-close:hover {
+    background-color: #5a6268;
+  }
+  
+  /* --- 6. TABEL RIWAYAT DI DALAM MODAL --- */
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  
+  /* Tabel Lebar Penuh (Scrollable) */
+  .full-width-table {
+    font-size: 0.85rem;
+    white-space: nowrap; /* Mencegah text wrap agar tabel memanjang */
+  }
+  
+  .full-width-table th, 
+  .full-width-table td {
+    padding: 8px 10px;
+  }
+  
+  .history-table th {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+    vertical-align: middle;
+  }
+  
+  .history-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: middle;
+  }
+  
+  .history-table tr:hover {
+    background-color: #f8f9fa;
+  }
+  
+  /* Warna Header Khusus */
+  .th-modal {
+    background-color: #e2e3e5 !important;
+    border-bottom: 2px solid #6c757d;
+  }
+  
+  .th-jual {
+    background-color: #d1e7dd !important;
+    border-bottom: 2px solid #198754;
+  }
+  
+  /* Warna Kolom Body Khusus */
+  .bg-modal {
+    background-color: #f8f9fa;
+  }
+  
+  /* --- 7. FORM INPUT STYLING --- */
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  .form-group input {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .form-group input:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+  }
+  
+  .form-group-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Kolom sama rata */
+    gap: 15px;
+  }
+  
+  .form-divider {
+    border-top: 1px dashed #ccc;
+    margin-top: 10px;
+    padding-top: 15px;
+    font-weight: bold;
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  /* --- Style untuk Tombol Status Bayar --- */
+.btn-status-toggle {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 85px;
+  justify-content: center;
+}
+
+.btn-status-toggle.paid {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+}
+
+.btn-status-toggle.paid:hover {
+  background-color: #c3e6cb;
+}
+
+.btn-status-toggle.unpaid {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+}
+
+.btn-status-toggle.unpaid:hover {
+  background-color: #f5c2c7;
+}
+  
+  /* --- 8. ANIMASI --- */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  /* --- 9. LOADING & ERROR --- */
+  .loading-container, .error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.2rem;
+    color: #666;
+  }
